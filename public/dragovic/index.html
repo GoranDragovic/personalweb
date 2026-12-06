@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dragovic.at/og-image.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Goran Dragović","url":"https://dragovic.at/","email":"mailto:goran@dragovic.at","homeLocation":{"@type":"Place","name":"Vienna, Austria"},"knowsAbout":["AI implementation","Web development","YouTube","Vacation rental hosting"],"sameAs":["https://www.youtube.com/@horizontkanal"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://dragovic.at/#goran","name":"Goran Dragović","url":"https://dragovic.at/","email":"mailto:goran@dragovic.at","homeLocation":{"@type":"Place","name":"Vienna, Austria"},"knowsAbout":["AI implementation","Web development","YouTube","Vacation rental hosting"],"sameAs":["https://www.youtube.com/@horizontkanal"],"owns":{"@id":"https://guestbuddy.co/#app"}},{"@type":"SoftwareApplication","@id":"https://guestbuddy.co/#app","name":"Guest Buddy","url":"https://guestbuddy.co/","applicationCategory":"BusinessApplication","operatingSystem":"Web","creator":{"@id":"https://dragovic.at/#goran"},"description":"Tools for holiday-rental hosts in Croatia and Austria: a guest chatbot, online check-in, direct booking with no commission, and free tools for deadlines, prices and guest messages.","offers":[{"@type":"Offer","name":"Free tools","price":"0","priceCurrency":"EUR","url":"https://guestbuddy.co/#cijene"},{"@type":"Offer","name":"Guest Buddy for an apartment, Croatia, season April–October 2027","price":"49","priceCurrency":"EUR","url":"https://guestbuddy.co/#cijene","description":"Or 89 EUR for the full year, or 7.90 EUR per month. Each additional apartment 29 EUR, 49 EUR or 3.90 EUR. Final price; small business, VAT is not charged."},{"@type":"Offer","name":"Guest Buddy for a holiday rental, Austria, full year","price":"89","priceCurrency":"EUR","url":"https://guestbuddy.co/at#preise","description":"Or 7.90 EUR per month. Each additional rental 49 EUR per year or 3.90 EUR per month. Final price; small business, no VAT."}]}]}</script>
 <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -83,6 +83,7 @@
   .progress em{position:absolute;top:-22px;font:600 11px "JetBrains Mono",monospace;font-style:normal;color:#13202b}
 
   /* sections */
+  h2,#contact{scroll-margin-top:78px}
   h2{font:600 15px "JetBrains Mono",monospace;margin:90px 0 22px;letter-spacing:.02em}
   h2::before{content:"## ";color:var(--sun)}
   p{margin:0 0 1em}
@@ -99,6 +100,12 @@
   .num{font:600 13px "JetBrains Mono",monospace;color:var(--sea);padding-top:5px}
   .item h3{margin:0 0 4px;font-size:21px;font-weight:600}
   .item p{margin:0;color:var(--muted);font-size:16.5px}
+  .gb{margin:0 0 14px;padding:22px 22px 18px;border-radius:14px;background:color-mix(in srgb,var(--sea) 8%,var(--card));border:1px solid var(--sea);border-left:4px solid var(--sun)}
+  .gb .kicker{font:600 12px "JetBrains Mono",monospace;color:var(--sun);letter-spacing:.04em;margin:0 0 6px}
+  .gb h3{margin:0 0 6px;font-size:26px;font-weight:650}
+  .gb p{margin:0;color:var(--muted);font-size:16.5px}
+  .gb .links{margin-top:12px;font:600 13px "JetBrains Mono",monospace}
+  .gb .links a{margin-right:16px}
   .tag{display:inline-block;font:600 11px "JetBrains Mono",monospace;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin:10px 6px 0 0}
 
   .help{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -126,7 +133,7 @@
 
   .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
   .js .reveal.on{opacity:1;transform:none}
-  @media (max-width:680px){ .help{grid-template-columns:1fr} .stats{grid-template-columns:1fr 1fr} .stat .n{font-size:36px} .bar nav a:not(:last-child){display:none} body{font-size:17px} }
+  @media (max-width:680px){ .help{grid-template-columns:1fr} .stats{grid-template-columns:1fr 1fr} .stat .n{font-size:36px} .bar{padding:10px 16px} .bar nav a{margin-left:12px} .bar nav a:not(.show){display:none} .gb h3{font-size:23px} body{font-size:17px} }
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} .reveal{opacity:1;transform:none} }
 </style>
 </head>
@@ -134,12 +141,12 @@
 
 <div class="bar">
   <span><span class="dot"></span>dragovic.at</span>
-  <nav><a href="#what">what I do</a><a href="#help">AI help</a><a href="#contact">contact</a></nav>
+  <nav><a href="#what">what I do</a><a href="#help">AI help</a><a class="show" href="/guest-buddy/">guest buddy</a><a class="show" href="#contact">contact</a></nav>
 </div>
 
 <main>
   <section class="hero">
-    <div class="file">~/goran.md &nbsp;·&nbsp; last edited: november 2026</div>
+    <div class="file">~/goran.md &nbsp;·&nbsp; last edited: december 2026</div>
     <h1>goran<span class="ext">.md</span></h1>
     <p class="tagline">Lab technician by day. Builder after hours. Father of two. Living in Vienna, from Biograd na Moru.</p>
     <div class="scroll-hint"><i></i>scroll — take the road with me</div>
@@ -341,6 +348,12 @@
   </div>
 
   <h2 id="what" class="reveal">what I do</h2>
+  <aside class="gb reveal">
+    <p class="kicker">a product · for hosts</p>
+    <h3>Guest Buddy</h3>
+    <p>Tools for holiday-rental hosts in Croatia and Austria. A guest chatbot, online check-in, direct booking with no commission, and free tools for deadlines, prices and messages. I built it for the rentals I host in Dalmatia.</p>
+    <p class="links"><a href="/guest-buddy/">the full page →</a><a href="https://guestbuddy.co/" target="_blank" rel="noopener">guestbuddy.co</a></p>
+  </aside>
   <div class="stack">
     <div class="item reveal"><span class="num">01</span><div>
       <h3>medical lab, full time</h3>
@@ -364,7 +377,7 @@
     </div></div>
     <div class="item reveal"><span class="num">05</span><div>
       <h3>Airbnb host, for years</h3>
-      <p>Long-time host of vacation rentals in Dalmatia, with guests from all over Europe. I know the job from check-in to the 11 pm "where's the wifi password" message — and most of my AI ideas come straight from it.</p>
+      <p>Long-time host of vacation rentals in Dalmatia, with guests from all over Europe. I know the job from check-in to the 11 pm "where's the wifi password" message — and most of my AI ideas come straight from it. <a href="/guest-buddy/">Guest Buddy</a> is the toolset that came out of that.</p>
       <span class="tag">airbnb</span><span class="tag">booking</span><span class="tag">dalmatia</span>
     </div></div>
   </div>

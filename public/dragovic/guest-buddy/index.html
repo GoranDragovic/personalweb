@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest Buddy — tools for holiday-rental hosts | Goran Dragović</title>
+<meta name="description" content="Guest Buddy is Goran Dragović's set of tools for holiday-rental hosts in Croatia and Austria: a guest chatbot, online check-in, direct booking, and free tools for deadlines, prices and messages.">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://dragovic.at/guest-buddy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dragovic.at/guest-buddy/">
+<meta property="og:title" content="Guest Buddy — tools for holiday-rental hosts">
+<meta property="og:description" content="A guest chatbot, online check-in and direct booking for hosts in Croatia and Austria. Prices and tools as on guestbuddy.co and guestbuddy.co/at.">
+<meta property="og:image" content="https://dragovic.at/guest-buddy/og.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guest Buddy — tools for holiday-rental hosts">
+<meta name="twitter:description" content="A guest chatbot, online check-in and direct booking for hosts in Croatia and Austria.">
+<meta name="twitter:image" content="https://dragovic.at/guest-buddy/og.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dragovic.at/guest-buddy/","url":"https://dragovic.at/guest-buddy/","name":"Guest Buddy","description":"Tools for holiday-rental hosts in Croatia and Austria, built by Goran Dragović.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"dragovic.at","url":"https://dragovic.at/"},"about":{"@id":"https://guestbuddy.co/#app"}},{"@type":"Person","@id":"https://dragovic.at/#goran","name":"Goran Dragović","url":"https://dragovic.at/","owns":{"@id":"https://guestbuddy.co/#app"}},{"@type":"SoftwareApplication","@id":"https://guestbuddy.co/#app","name":"Guest Buddy","url":"https://guestbuddy.co/","applicationCategory":"BusinessApplication","operatingSystem":"Web","creator":{"@id":"https://dragovic.at/#goran"},"description":"Tools for holiday-rental hosts: a guest chatbot, online check-in, direct booking with no commission, and free tools for deadlines, prices and guest messages. The Croatian site is guestbuddy.co. The Austrian site is guestbuddy.co/at.","offers":[{"@type":"Offer","name":"Free tools","price":"0","priceCurrency":"EUR","url":"https://guestbuddy.co/#cijene"},{"@type":"Offer","name":"Guest Buddy for an apartment, Croatia, season April–October 2027","price":"49","priceCurrency":"EUR","url":"https://guestbuddy.co/#cijene","description":"Or 89 EUR for the full year, or 7.90 EUR per month. Each additional apartment 29 EUR for the season, 49 EUR for the year, or 3.90 EUR per month. Final price; small business, VAT is not charged. 14-day trial, no card."},{"@type":"Offer","name":"Guest Buddy for a holiday rental, Austria, full year","price":"89","priceCurrency":"EUR","url":"https://guestbuddy.co/at#preise","description":"Or 7.90 EUR per month. Each additional rental 49 EUR per year or 3.90 EUR per month. Final price; small business, no VAT. 14-day trial, no card."},{"@type":"Offer","name":"Listing photos, up to 30","price":"19","priceCurrency":"EUR","url":"https://guestbuddy.co/#cijene","description":"One-time. Two photos can be tried free."},{"@type":"Offer","name":"Reel video","price":"9.99","priceCurrency":"EUR","url":"https://guestbuddy.co/#cijene","description":"Per video, one-time, no subscription. A free preview is offered."}]}]}</script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root{
+    --paper:#f3efe6; --ink:#1c1b19; --muted:#6b665d; --line:#d9d2c3;
+    --sea:#1d5e86; --sun:#d9822b; --card:#fbf9f4;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --paper:#14161a; --ink:#ece7dc; --muted:#9a948a; --line:#2b2f36; --sea:#6fb3dc; --sun:#f0a35a; --card:#1a1d22; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 "Fraunces",Georgia,serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--sun)}
+  .bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:12px 22px;background:color-mix(in srgb,var(--paper) 85%,transparent);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);font:600 13px "JetBrains Mono",monospace}
+  .bar .brand{color:var(--ink);text-decoration:none}
+  .bar nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 16px}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover,.bar nav a[aria-current="page"]{color:var(--ink)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sun);margin-right:8px}
+  main{max-width:740px;margin:0 auto;padding:48px 24px 10px}
+  .file{font:600 13px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.04em}
+  h1{font-size:clamp(46px,10vw,76px);line-height:.98;margin:.2em 0 .25em;font-weight:800;letter-spacing:-.03em}
+  h2,.cta{scroll-margin-top:72px}
+  h2{font:600 15px "JetBrains Mono",monospace;margin:64px 0 16px;letter-spacing:.02em}
+  h2::before{content:"## ";color:var(--sun)}
+  h3{margin:0 0 8px;font-size:22px;font-weight:600}
+  .band{margin:28px 0 12px;font-size:20px;font-weight:600}
+  p{margin:0 0 1em}
+  .lead{font-size:21px}
+  .muted{color:var(--muted)}
+  ul,ol{margin:0 0 1em;padding-left:1.15em}
+  li{margin:.35em 0}
+  li strong{font-weight:600}
+  .card,.pcard,.group{background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{padding:20px 22px}
+  .card h3{font-size:20px}
+  .card p:last-child{margin-bottom:0}
+  .steps{list-style:none;padding:0;margin:0 0 1.2em}
+  .steps li{padding:12px 0;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:42px 1fr;gap:10px}
+  .steps b{font:600 13px "JetBrains Mono",monospace;color:var(--sea);padding-top:4px}
+  .groups{display:grid;gap:14px}
+  .group{padding:18px 20px}
+  .group h3{font-size:18px}
+  .group ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:16.5px}
+  .group li{margin:.4em 0}
+  .pill{display:inline-block;font:600 11px "JetBrains Mono",monospace;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin:0 0 8px}
+  .prices{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+  .pcard{padding:22px 20px 18px;display:flex;flex-direction:column}
+  .pcard h3{margin-bottom:2px}
+  .where{font:600 12px "JetBrains Mono",monospace;margin:0 0 12px}
+  .big{font:800 48px/1 "Fraunces",serif;letter-spacing:-.03em;color:var(--sea);margin:0}
+  .sub{color:var(--muted);font-size:15.5px;margin:.45em 0 .8em}
+  .pcard ul{color:var(--muted);font-size:15.5px;padding-left:1.1em}
+  .note{font-size:15.5px;color:var(--muted)}
+  figure.shot{margin:0 0 22px}
+  figure.shot img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#f6f3ee}
+  figcaption{font:400 12px/1.45 "JetBrains Mono",monospace;color:var(--muted);margin-top:8px}
+  .cta{margin-top:56px;padding:34px;border-radius:18px;background:var(--ink);color:var(--paper)}
+  .cta h2{margin:0 0 12px;color:var(--paper)}
+  .cta .go{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .cta a{color:var(--paper);font:600 clamp(22px,4.5vw,32px)/1.25 "Fraunces",serif;text-decoration-thickness:1px}
+  .cta a:hover{color:var(--sun)}
+  .cta p{opacity:.75;font-size:16px;margin:14px 0 0}
+  footer{flex-wrap:wrap;gap:8px 16px;max-width:740px;margin:0 auto;padding:28px 24px 60px;display:flex;justify-content:space-between;font:400 12px "JetBrains Mono",monospace;color:var(--muted)}
+  footer a{color:var(--muted)}
+  @media (max-width:680px){
+    body{font-size:17px}
+    main{padding-top:36px}
+    .split,.prices{grid-template-columns:1fr}
+    .big{font-size:42px}
+    .bar{padding:10px 16px}
+    .bar nav a:not(.show){display:none}
+    .cta{padding:26px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a class="brand" href="/"><span class="dot"></span>dragovic.at</a>
+  <nav>
+    <a href="/#what">what I do</a>
+    <a class="show" href="/guest-buddy/" aria-current="page">guest buddy</a>
+    <a class="show" href="/#contact">contact</a>
+  </nav>
+</div>
+
+<main>
+  <p class="file">~/guest-buddy.md &nbsp;·&nbsp; prices checked: december 2026</p>
+  <h1>Guest Buddy</h1>
+  <p class="lead">Tools for holiday-rental hosts in Croatia and Austria. A guest chatbot, online check-in, direct booking, and the smaller jobs around a rental — deadlines, prices, photos, messages.</p>
+  <p>I host in Dalmatia, and I built Guest Buddy for that work. The Croatian site is <a href="https://guestbuddy.co/" target="_blank" rel="noopener">guestbuddy.co</a>. The Austrian site is <a href="https://guestbuddy.co/at/" target="_blank" rel="noopener">guestbuddy.co/at</a>. Everything below is taken from those two pages.</p>
+
+  <h2>what it is, and who it's for</h2>
+  <p>Guest Buddy is a set of simple tools for people who rent out apartments. The Croatian homepage describes them as one place for guest replies, guest registration, listing photos and deadlines. The Austrian homepage describes them as one place for guest replies, the guest registration form (Gästeblatt), listing photos and the local tourist tax.</p>
+  <p>Both sites say the same three things up front: no card to start, cancel with one click, and made by a host for hosts. There is a phone view you add to your home screen. There is no app-store download.</p>
+  <div class="split">
+    <article class="card">
+      <h3>Croatia</h3>
+      <p class="muted">Hosts of holiday apartments. The headline tools are a guest chatbot, an online check-in form, and a reminder for tax, tourist-tax and membership deadlines.</p>
+      <p><a href="https://guestbuddy.co/" target="_blank" rel="noopener">guestbuddy.co</a></p>
+    </article>
+    <article class="card">
+      <h3>Austria</h3>
+      <p class="muted">Hosts of holiday rentals. The headline tools are a guest chatbot, online check-in for the Gästeblatt, and direct booking with no commission. Several free tools cover the tourist tax, house rules and Vienna's 90-night count.</p>
+      <p><a href="https://guestbuddy.co/at/" target="_blank" rel="noopener">guestbuddy.co/at</a></p>
+    </article>
+  </div>
+
+  <h2>the problem it takes on</h2>
+  <p>The repeated part of hosting is not mysterious. Guests ask the same things: Wi-Fi, arrival, parking, a tip for dinner. Someone has to collect names before they arrive, instead of copying passport pages at the door. Deadlines for tax, the tourist tax and a membership fee sit in a calendar. Listing photos need to be brighter. Messages go out before arrival, on the day, and after checkout. A public page, if you want one, has to show dates and a price.</p>
+  <p>Guest Buddy is those jobs, grouped. The Croatian line is "less work around the apartment, more quiet in the season." The Austrian line is the same idea for a holiday rental. It does not promise a place in search results. Both sites say so, in the pricing and again next to the public listing page.</p>
+
+  <h2>how it works</h2>
+  <p>For a guest, the path on both sites is short.</p>
+  <ol class="steps">
+    <li><b>01</b><span>They scan a QR code in the apartment and ask in their own language. Wi-Fi, arrival, parking, recommendations.</span></li>
+    <li><b>02</b><span>The chatbot answers only from what you entered. It does not invent an answer. If it does not know, it gives them your phone number. You can read the conversations in your account.</span></li>
+    <li><b>03</b><span>Before they arrive, they get a link and fill in the check-in form for everyone in the party. You get the details in one place, ready for the registration you still have to make.</span></li>
+  </ol>
+  <p>For a host, both "how to start" sections say the same three steps. The free tool you try first is the local one.</p>
+  <ol class="steps">
+    <li><b>01</b><span>Try a free tool, with no account. On guestbuddy.co that is the cost calculator or the deadline reminder. On guestbuddy.co/at it is the tourist tax or the Gästeblatt.</span></li>
+    <li><b>02</b><span>Register when you want more. Email and a password, or a Google account. No card.</span></li>
+    <li><b>03</b><span>Pay only for what you use. You cancel the subscription with one click, whenever you want. No contract and no notice period.</span></li>
+  </ol>
+  <p>The setup note on both FAQ pages: you type what you already tell guests — Wi-Fi, check-in, parking, tips — and you get a QR code. For one property they say it takes about ten minutes. The 14-day trial starts when you add the first property, not when you create the account. If you do not pay after that, nothing is charged.</p>
+  <p class="note">On the phone: iPhone, in Safari, then Share, then Add to Home Screen. Android, in Chrome, then Install app. The screen shows today (arrivals, departures, who is in the house, unanswered questions), guest registration and — if you enter the rate — the tourist tax, the guest's chatbot messages, an "answer and remember" action that saves a reply into what the chatbot is allowed to say, that knowledge itself, and an occupancy calendar.</p>
+
+  <h2>the tools</h2>
+  <p>Each site leads with three tools, then a price list, then the rest. Most of the rest are free and need no account. Where a badge says otherwise, it is noted.</p>
+
+  <h3 class="band">Guests, on both sites</h3>
+  <div class="groups">
+    <article class="group">
+      <span class="pill">in the subscription · 14 days free</span>
+      <h3>AI chatbot for guests</h3>
+      <ul>
+        <li>The guest scans the QR code and asks in their language.</li>
+        <li>Answers come only from your information.</li>
+        <li>If it does not know, it sends them to your number.</li>
+        <li>Croatia names German, English, Italian, Polish, Slovenian and others — whichever language the guest uses. Austria names German, English, Dutch, Polish or Italian, as examples of the same rule.</li>
+      </ul>
+    </article>
+    <article class="group">
+      <span class="pill">in the subscription</span>
+      <h3>Online check-in</h3>
+      <ul>
+        <li>Croatia: the guest fills in a form before arrival, for every person, so you are not copying passports. The form is in English, German, Italian and Croatian. The paid plan adds a passport scan and a table for eVisitor.</li>
+        <li>Austria: the guest enters the details for the Gästeblatt or the Meldeschein. They can photograph the document and the fields fill in. You get a table, ready for the registration. The paid plan includes an ID scan and that table.</li>
+        <li>Check-in data is deleted automatically 30 days after departure. Both FAQ pages say the data sits on a protected server and only you can see it.</li>
+      </ul>
+    </article>
+    <article class="group">
+      <span class="pill">free on both, with the limits below</span>
+      <h3>Messages, guide, reviews, listing text</h3>
+      <ul>
+        <li>Guest messages. Croatia: before arrival, on the day, and after departure, with the date to send them. Free, no registration. Austria: welcome, arrival and thanks, in the guest's language. Free, no registration.</li>
+        <li>Digital guest guide. Croatia: a page with Wi-Fi, arrival, house rules and tips. Free, no registration. Austria: Wi-Fi, arrival and tips on one page, with a short link and a QR code. Free, no registration.</li>
+        <li>Review reply. Paste the guest's review and get a polite reply in their language. Free, twice without registration. On the Austrian site the default language is German.</li>
+        <li>Listing text. Croatia: a few sentences become a listing description in four languages. Free, twice without registration. The page does not name the four. Austria: a title and a description from a few sentences, German first. Free, twice without registration.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h3 class="band">The listing and the direct booking</h3>
+  <div class="groups">
+    <article class="group">
+      <span class="pill">19 € once · try 2 photos free</span>
+      <h3>Listing photos</h3>
+      <ul>
+        <li>Up to 30 photos, full quality. Brighter, sharper, natural colours. Ready in a few seconds.</li>
+        <li>You upload apartment photos; the tool lightens and sharpens them. Austria describes the result as bright, straightened photos made from phone pictures.</li>
+      </ul>
+    </article>
+    <article class="group">
+      <span class="pill">9,99 € per video · no subscription</span>
+      <h3>Reel video</h3>
+      <ul>
+        <li>A vertical video for Instagram and TikTok, made from your photos. 1080p, no watermark.</li>
+        <li>Croatia: captions, a map with the beach and the centre, and contact at the end. The tools list marks it 9,99 € one-time, and there is a free preview.</li>
+        <li>Austria: captions, a map, and contact at the end. The price card says 9,99 € per video. The tools list marks this one as needing an account, and offers a free preview.</li>
+      </ul>
+    </article>
+    <article class="group">
+      <span class="pill">in the paid plan · 0% commission</span>
+      <h3>Direct booking</h3>
+      <ul>
+        <li>A public page for the property. The guest sees dates and a price and books with you, not through a platform commission. Guest Buddy keeps 0%.</li>
+        <li>The address of a published listing is /smjestaj/ and the name you choose. On the page: the description, photos, free dates, the price, and the contact you enter.</li>
+        <li>The guest pays you: by card to your Stripe account once Stripe is connected, by a deposit to your IBAN, or as a request with no payment.</li>
+        <li>The sites allow ChatGPT's search crawlers, OAI-SearchBot and ChatGPT-User, and Bingbot. When you publish a listing, or save a change to one that is already public, the address is sent to Bing through IndexNow.</li>
+        <li>They do not promise where that page will rank. Whether an assistant names your place depends on the guest's question and on whether it found the page.</li>
+        <li>On the Croatian homepage, a place that is not on Guest Buddy yet can already have a short public page: name, town and a link to the property, with no price and no booking. The owner claims it free. The example they show is /nepreuzeto/apartmani-baka-mara.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h3 class="band">Croatia — deadlines, price, eVisitor</h3>
+  <div class="groups">
+    <article class="group">
+      <span class="pill">free, no registration</span>
+      <h3>Deadline reminder</h3>
+      <ul>
+        <li>This is the third headline tool on guestbuddy.co. A calendar of deadlines for your property — tax, tourist tax and membership — with the amounts.</li>
+        <li>A reminder on the phone 7 days before, and on the day before. Works on iPhone and Android. No account.</li>
+      </ul>
+    </article>
+    <article class="group">
+      <span class="pill">free, no registration</span>
+      <h3>Costs, nightly price, eVisitor table</h3>
+      <ul>
+        <li>Rental cost calculator: what you pay in a year for tax, tourist tax, membership and utilities.</li>
+        <li>Seasonal nightly price: a suggestion by season, weekend and length of stay.</li>
+        <li>eVisitor data: you enter the guest details, including country of birth, and download a table for entering them into eVisitor.</li>
+      </ul>
+    </article>
+    <article class="group">
+      <span class="pill">free account · also listed with the free tools</span>
+      <h3>Cleaning schedule</h3>
+      <ul>
+        <li>You connect the Airbnb and Booking calendars. The cleaner gets their own link with the schedule.</li>
+        <li>The price card lists it among the free tools. The tool card says it needs a free account. The paid plan includes every free tool.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h3 class="band">Austria — tax, house rules, the season</h3>
+  <div class="groups">
+    <article class="group">
+      <span class="pill">free, no registration</span>
+      <h3>Tourist tax and the Gästeblatt table</h3>
+      <ul>
+        <li>Tourist-tax calculator for all nine states. In Vienna it shows 5% and 8%. A stay that crosses a cutoff date is split.</li>
+        <li>Gästeblatt data: the required fields under the registration law, in a table, including for families.</li>
+      </ul>
+    </article>
+    <article class="group">
+      <span class="pill">free, no registration</span>
+      <h3>Prices, ski weeks, house rules</h3>
+      <ul>
+        <li>Seasonal prices: you enter July and August. The other seasons are suggested from that.</li>
+        <li>Ski-season planner: holiday weeks from Austria, Germany and the Netherlands, with a suggested price per week.</li>
+        <li>House rules in five languages: quiet hours, rubbish sorting, a ski room and check-out, written for guests from Germany, the Netherlands, Poland and the Czech Republic.</li>
+      </ul>
+    </article>
+    <article class="group">
+      <span class="pill">free, no registration</span>
+      <h3>Tax check, 90 nights, private rooms</h3>
+      <ul>
+        <li>Tax check for hosts: the small-business rule, the allowance beside a salary, and the DAC7 report from the platforms.</li>
+        <li>90-night check for home-sharing: how many of the 90 nights in the calendar year are already used. The site says the number is not a permit.</li>
+        <li>Private-room rental: up to 10 guest beds as a household side activity, and when a trade licence is not required. Free, no registration.</li>
+      </ul>
+    </article>
+    <article class="group">
+      <span class="pill">free, with an account</span>
+      <h3>Cleaning schedule</h3>
+      <ul>
+        <li>Built from the Airbnb and Booking calendars. The cleaner gets their own link. It is not in the 0 € price-card list; the tool card says it is free with an account.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h2>two sites, two price lists</h2>
+  <p>The product is the same shape. The third headline tool is not: Croatia leads with the deadline reminder, which is free, and Austria leads with direct booking, which sits in the paid plan. Croatia has a season price for April–October 2027. The Austrian price card does not. Austria has the tourist-tax, ski-season, house-rules, tax-check, 90-night and private-room tools. Croatia has the eVisitor table, the deadline reminder and the rental cost calculator.</p>
+  <p>Direct booking, the chatbot, check-in, photos, reels and the phone screen are on both. Guest Buddy keeps 0% of a direct booking on both.</p>
+
+  <h2 id="pricing">pricing, as on the live sites</h2>
+  <p>No contract and no hidden fees. You pay for what you use. Both sites call these final prices: small business, and VAT is not charged. The extra-property prices follow the same order as the plans just above them. On the Croatian card that is season, then year, then month. On the Austrian card the season is not listed, and the extra rental is year, then month.</p>
+
+  <div class="prices">
+    <article class="pcard">
+      <h3>Croatia</h3>
+      <p class="where"><a href="https://guestbuddy.co/#cijene" target="_blank" rel="noopener">guestbuddy.co/#cijene</a></p>
+      <p class="big">49 €</p>
+      <p class="sub">for the season, April–October 2027. Or 89 € for the full year, or 7,90 € a month.</p>
+      <ul>
+        <li>Each additional apartment: 29 € for the season, 49 € for the year, or 3,90 € a month.</li>
+        <li>Chatbot in the guest's language, around the clock.</li>
+        <li>Online guest registration with a passport scan and a table for eVisitor.</li>
+        <li>Direct booking: a public page search engines and AI assistants can find, 0% commission. No promise of a place in the results.</li>
+        <li>All of the free tools.</li>
+      </ul>
+      <p class="sub">Trial: 14 days, starting when you add the first apartment. No card. If you do not pay, nothing is charged.</p>
+      <p class="pill">free tools · 0 €</p>
+      <ul>
+        <li>Cost calculator and seasonal price</li>
+        <li>Deadline reminder and guest messages</li>
+        <li>Table for eVisitor and digital guest guide</li>
+        <li>Cleaning schedule</li>
+        <li>Review reply and listing description</li>
+      </ul>
+      <p class="pill">one-time</p>
+      <ul>
+        <li>Listing photos: 19 €, up to 30, try 2 free.</li>
+        <li>Reel video: 9,99 € per video. Free preview.</li>
+      </ul>
+    </article>
+    <article class="pcard">
+      <h3>Austria</h3>
+      <p class="where"><a href="https://guestbuddy.co/at#preise" target="_blank" rel="noopener">guestbuddy.co/at#preise</a></p>
+      <p class="big">89 €</p>
+      <p class="sub">for the full year. Or 7,90 € a month. No season price is shown.</p>
+      <ul>
+        <li>Each additional rental: 49 € for the year, or 3,90 € a month.</li>
+        <li>Chatbot in the guest's language, around the clock.</li>
+        <li>Online check-in with an ID scan and a table for the Gästeblatt.</li>
+        <li>Direct booking with no commission. No promise of a place in the results.</li>
+        <li>All of the free tools.</li>
+      </ul>
+      <p class="sub">Trial: 14 days, starting with the first rental. No card. If you do not pay, nothing is charged.</p>
+      <p class="pill">free tools · 0 €</p>
+      <ul>
+        <li>Tourist-tax calculator for all 9 states</li>
+        <li>Gästeblatt data and guest messages</li>
+        <li>Seasonal prices and the ski-season planner</li>
+        <li>House rules, tax check, 90 nights in Vienna</li>
+        <li>Digital guest guide and private-room rental</li>
+        <li>Review reply and listing text</li>
+      </ul>
+      <p class="pill">one-time</p>
+      <ul>
+        <li>Listing photos: 19 €, up to 30, try 2 free.</li>
+        <li>Reel video: 9,99 € per video. Free preview.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h2>the live sites</h2>
+  <p class="note">These are the pages themselves, captured in December 2026. The Croatian site is in Croatian. The Austrian site is in German.</p>
+
+  <figure class="shot">
+    <img src="/guest-buddy/croatia-home.webp" width="1200" height="731" alt="Croatian Guest Buddy homepage. Headline: less work around the apartment, more quiet in the season. Buttons for a 14-day trial and a demo. A phone shows guest questions about the Wi-Fi password, check-out and parking." loading="lazy" decoding="async">
+    <figcaption>guestbuddy.co — the Croatian homepage.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="/guest-buddy/croatia-chatbot.webp" width="1200" height="505" alt="The AI guest chatbot on guestbuddy.co, priced with the season, year or monthly plan, including online check-in and direct booking. A video still shows the guest chat." loading="lazy" decoding="async">
+    <figcaption>guestbuddy.co — the guest chatbot, the first of the three main tools.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="/guest-buddy/croatia-prices.webp" width="1200" height="1192" alt="Croatian price cards: free tools at 0 euros, Guest Buddy for an apartment at 49 euros for the season, listing photos at 19 euros, and a Reel video at 9,99 euros." loading="lazy" decoding="async">
+    <figcaption>guestbuddy.co — the price cards.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="/guest-buddy/austria-home.webp" width="1200" height="731" alt="Austrian Guest Buddy homepage. Headline: less work with the holiday rental, more quiet in the season. A 14-day trial with no card. A phone shows a guest asking for the Wi-Fi password in German." loading="lazy" decoding="async">
+    <figcaption>guestbuddy.co/at — the Austrian homepage.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="/guest-buddy/austria-prices.webp" width="1200" height="1200" alt="Austrian price cards: free tools at 0 euros, Guest Buddy for a holiday rental at 89 euros for the year, listing photos at 19 euros, and a Reel video at 9,99 euros." loading="lazy" decoding="async">
+    <figcaption>guestbuddy.co/at — the price cards. No season price.</figcaption>
+  </figure>
+
+  <h2>why it exists</h2>
+  <p>I have hosted vacation rentals in Dalmatia for years, with guests from all over Europe. The work runs from check-in to the late message about the Wi-Fi password. Guest Buddy is the set of tools I built out of that: replies, registration, deadlines, the listing.</p>
+  <p>Both sites say it in one line. On guestbuddy.co: made by a host, for hosts. On guestbuddy.co/at: the same sentence in German.</p>
+
+  <section class="cta" id="try">
+    <h2>try it</h2>
+    <div class="go">
+      <a href="https://guestbuddy.co/" target="_blank" rel="noopener">guestbuddy.co</a>
+      <a href="https://guestbuddy.co/at/" target="_blank" rel="noopener">guestbuddy.co/at</a>
+    </div>
+    <p>14 days free. No card. The trial starts when you add the first property, and if you never pay, nothing is charged. Cancel with one click. Or stay on the free tools and don't open an account at all.</p>
+  </section>
+</main>
+
+<footer>
+  <span><a href="/">← dragovic.at</a> · g. · wien ↔ biograd · 2026</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</footer>
+</body>
+</html>
