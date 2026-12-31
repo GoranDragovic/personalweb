@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kako pravilno koristiti umjetnu inteligenciju</title>
+<meta name="description" content="Kako pravilno koristiti umjetnu inteligenciju u obrtu: što ne lijepiti u ChatGPT, što GDPR i Akt o AI-ju znače za mali posao, plus deset brzih koraka.">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://dragovic.at/hr/blog/ai-zastita-podataka/">
+<link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/ai-zastita-podataka/">
+<link rel="alternate" hreflang="de" href="https://dragovic.at/blog/ki-datenschutz-dsgvo/">
+<link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/ki-datenschutz-dsgvo/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dragovic.at/hr/blog/ai-zastita-podataka/">
+<meta property="og:title" content="Kako pravilno koristiti umjetnu inteligenciju">
+<meta property="og:description" content="Podaci, alati, ljudska provjera i deset brzih koraka za obrte i male tvrtke.">
+<meta property="og:image" content="https://dragovic.at/og-image.jpg">
+<meta property="og:locale" content="hr_HR">
+<meta property="article:published_time" content="2027-01-15">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kako pravilno koristiti umjetnu inteligenciju">
+<meta name="twitter:description" content="Što ne unositi u ChatGPT i kako zadržati ljudsku provjeru.">
+<meta name="twitter:image" content="https://dragovic.at/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://dragovic.at/hr/blog/ai-zastita-podataka/#article","headline":"Kako pravilno koristiti umjetnu inteligenciju","description":"Pravila za mali posao: podaci, alati, ljudska provjera i Akt o umjetnoj inteligenciji.","inLanguage":"hr","datePublished":"2027-01-15","dateModified":"2027-01-15","author":{"@id":"https://dragovic.at/#goran"},"publisher":{"@id":"https://dragovic.at/#goran"},"mainEntityOfPage":"https://dragovic.at/hr/blog/ai-zastita-podataka/","image":"https://dragovic.at/og-image.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dragovic.at","item":"https://dragovic.at/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dragovic.at/hr/blog/"},{"@type":"ListItem","position":3,"name":"Zaštita podataka","item":"https://dragovic.at/hr/blog/ai-zastita-podataka/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Smijem li ime klijenta zalijepiti u ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Ne u privatni ili besplatni račun dok niste provjerili svrhu, ugovor i postavke. Za vježbu dovoljni su izmišljeni primjeri. Za stvarne podatke u pravilu treba poslovni paket s ugovorom o obradi."}},{"@type":"Question","name":"Vrijedi li GDPR i kad vrijedi Akt o umjetnoj inteligenciji?","acceptedAnswer":{"@type":"Answer","text":"Da. GDPR ostaje na snazi kad se obrađuju osobni podaci. U Hrvatskoj je za zaštitu osobnih podataka nadležan AZOP."}},{"@type":"Question","name":"Moram li označiti svaki tekst koji je napisao AI?","acceptedAnswer":{"@type":"Answer","text":"Ne svaki interni nacrt. Pravila transparentnosti tiču se, među ostalim, sustava koji izravno razgovaraju s ljudima i određenih objavljenih sadržaja. Nacrt koji sami provjerite i pošaljete nije isto što i chatbot za kupce."}},{"@type":"Question","name":"Je li ovaj tekst pravni savjet?","acceptedAnswer":{"@type":"Answer","text":"Nije. Sažima javno dostupne izvore, stanje prosinac 2026. Za vaš posao vrijede aktualni propisi i, po potrebi, savjet stručnjaka."}}]},{"@type":"Person","@id":"https://dragovic.at/#goran","name":"Goran Dragović","url":"https://dragovic.at/"}]}</script>
+<link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin-ext-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<div class="bar">
+  <a class="brand" href="/"><span class="dot"></span>dragovic.at</a>
+  <nav>
+    <a class="show" href="/hr/blog/" aria-current="page">blog</a>
+    <a class="show" href="/#contact">kontakt</a>
+    <a class="lang show" href="/blog/ki-datenschutz-dsgvo/" hreflang="de" lang="de">DE</a>
+  </nav>
+</div>
+<main>
+  <p class="crumb"><a href="/">dragovic.at</a> / <a href="/hr/blog/">Blog</a> / zaštita podataka</p>
+  <p class="file">~/hr/blog/ai-zastita-podataka.md</p>
+  <h1>Kako pravilno koristiti umjetnu inteligenciju</h1>
+  <p class="meta">Goran Dragović · 15. siječnja 2027. · nije pravni savjet</p>
+  <p class="lead">Pravilna uporaba umjetne inteligencije u malom poslu uglavnom je navika: koje podatke upisujem, koji račun koristim i tko čita rezultat prije nego izađe. Ovaj tekst skuplja pravila koja vrijede u svakodnevici.</p>
+  <p>Stanje izvora: prosinac 2026. Propisi i uvjeti pružatelja se mijenjaju. Mjerodavni su aktualni tekstovi, ne ovaj članak.</p>
+
+  <h2>GDPR i dalje vrijedi</h2>
+  <p>Kad se obrađuju osobni podaci, vrijedi Opća uredba o zaštiti podataka. U Hrvatskoj je nadzorno tijelo Agencija za zaštitu osobnih podataka, AZOP. Akt o umjetnoj inteligenciji tu nadležnost ne ukida.</p>
+  <p>Osobni podatak je svaka informacija o određenoj ili odredivoj osobi. Ime je jasno. Ali i kombinacija termina, mjesta i rijetkog upita može otkriti osobu. Zato često nije dovoljno samo obrisati ime. AZOP na to izričito upozorava u preporuci o velikim jezičnim modelima. Izvor: <a href="https://azop.hr/preporuka-za-sigurno-koristenje-llm-alata/" rel="noopener">preporuka AZOP-a, 8. svibnja 2026.</a></p>
+  <p>Načela ostaju ista: zakonito, pošteno, transparentno, samo onoliko podataka koliko treba, točno, ne dulje nego treba, povjerljivo. AI alat to ne mijenja. On je samo još jedno mjesto na kojem podaci mogu završiti.</p>
+
+  <h2>što ne ide u ChatGPT</h2>
+  <p>AZOP preporučuje da se u javno dostupne alate ne unose osobni podaci, povjerljive informacije, ugovori, zdravstveni, financijski ni drugi osjetljivi podaci, osim ako je uporaba prethodno procijenjena i kontrolirana. Posebno navodi ime, OIB, adresu, telefon, e-mail i podatke o klijentima ili zaposlenicima.</p>
+  <p>Za početak vrijedi jednostavan popis. Ne lijepiti, osim ako su paket, ugovor i svrha unaprijed jasni:</p>
+  <ul>
+    <li>imena, telefoni, adrese i e-mailovi kupaca ili zaposlenika</li>
+    <li>OIB, podaci s osobne iskaznice, podaci gostiju za eVisitor</li>
+    <li>podaci o računu, računi s punim osobnim podacima, plaće</li>
+    <li>zdravstveni podaci, primjerice alergija imenovane osobe</li>
+    <li>lozinke, šifre, interni ugovori</li>
+    <li>cijeli popisi klijenata ili izvezene tablice</li>
+  </ul>
+  <p>Koristite zamjene: osoba A, termin popodne, iznos prema ponudi. Za formulaciju pravo ime gotovo nikad ne treba. AZOP predlaže iste neutralne opise, pod uvjetom da se iz konteksta i dalje ne vidi o kome je riječ.</p>
+  <p>Na stranici s cijenama ChatGPT-a za pakete Free, Go, Plus i Pro stoji da se sadržaj koristi za treniranje modela i da je moguće isključiti tu uporabu. Izvor: <a href="https://chatgpt.com/pricing/" rel="noopener">chatgpt.com/pricing</a>. OpenAI također kaže da se ugovor o obradi može sklopiti za ChatGPT Business, Enterprise i API. Izvor: <a href="https://openai.com/de-DE/enterprise-privacy/" rel="noopener">OpenAI enterprise privacy</a>. Zato: vježba na besplatnom računu samo s izmišljenim podacima. Stvarni podaci klijenata tek kad paket i ugovor odgovaraju.</p>
+
+  <h2>Akt o umjetnoj inteligenciji, kratko za male tvrtke</h2>
+  <p>Akt vrijedi u stupnjevima. Zabrane i obveza AI pismenosti vrijede od 2. veljače 2025. Većina ostalih pravila, uključujući transparentnost, vrijedi od 2. kolovoza 2026. Stroge obveze za visokorizične sustave u područjima kao što su zapošljavanje ili obrazovanje pomaknute su na 2. prosinca 2027. za sustave iz Priloga III, a na 2. kolovoza 2028. za određene proizvode. Izvori: <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" rel="noopener">Europska komisija</a> i <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113" rel="noopener">članak 113.</a></p>
+  <p>Za frizera, autoservis ili računovodstvo u svakodnevici su važnije tri stvari od popisa visokog rizika.</p>
+  <p><strong>Pismenost.</strong> Članak 4. traži mjere da ljudi koji koriste AI to mogu raditi razumno. Određena razina za svaku osobu nije propisana. Izvor: <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4" rel="noopener">članak 4.</a></p>
+  <p><strong>Transparentnost.</strong> Ako kupci izravno razgovaraju s AI sustavom, moraju to moći znati, osim ako je iz okolnosti već očito. Napomena ide najkasnije pri prvom kontaktu. Izvor: <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50" rel="noopener">članak 50.</a></p>
+  <p><strong>Ljudska provjera.</strong> Nacrt koji pročitate i sami pošaljete nije isto što i sustav koji bez provjere piše kupcima. Cijene, obećanja i pritužbe ne šaljite neprovjerene.</p>
+  <p>Hrvatska je 2024. prijavila tijela za zaštitu temeljnih prava, među njima AZOP. Nacionalni zakon o provedbi Akta i jedinstveno tijelo za nadzor tržišta u izvorima iz 2026. još nisu bili dovršeni. Zato se ovdje ne navodi jedno „glavno AI tijelo“. Za osobne podatke i dalje vrijedi AZOP. Uredba EU-a primjenjuje se izravno.</p>
+
+  <h2>kako birati alat</h2>
+  <p>Prije pretplate pitajte četiri stvari. Gdje se podaci obrađuju? Postoji li ugovor o obradi? Koriste li se unosi za treniranje? Možete li svoje tekstove iznijeti ako promijenite alat?</p>
+  <p>Koristite službenu adresu pružatelja. Sličan naziv na drugoj stranici nije dovoljan.</p>
+  <p>Specijalizirani alat može biti jasniji od općeg chata kad je građen za jedan posao. Kod iznajmljivanja <a href="/guest-buddy/">Guest Buddy</a> skuplja podatke za prijavu u vlastitom postupku, umjesto da ih kopirate u chat. To ne zamjenjuje vašu provjeru pravila privatnosti pružatelja.</p>
+  <p>Tko gleda zemljište, na <a href="/parcela-scout/">Parcela Scoutu</a> vidi zonu i, gdje su uneseni, kig, kis i katnost. To je brza provjera, ne službena isprava i ne odluka o kupnji.</p>
+
+  <h2>kratki primjer iz ureda</h2>
+  <p>Knjigovodstveni ured dobije mail: „Mogu li još predati račun iz ožujka?“ Djelatnica želi ljubazan odgovor. Krivi put: cijeli mail s imenom, OIB-om i iznosom zalijepiti u privatni chat. Koristan put: pitanje napisati iznova, bez imena. „Klijent pita može li još predati račun iz ožujka. Dokumente imamo. Zamoli za termin kratkog razgovora. U nacrtu nema poreznog savjeta.“</p>
+  <p>Alat složi termin. Stručni odgovor ostaje u uredu. Ista podjela vrijedi u servisu kod dijagnoze, kod frizera kod usluge i kod iznajmljivača kod podataka s dokumenta. Alat smije slagati rečenice. Ne smije izmišljati savjet ni gutati tuđe podatke.</p>
+  <p>AZOP preporučuje da organizacija unaprijed odredi pravila, a ne da svaki zaposlenik sam procjenjuje što smije unijeti. Jedna stranica i kratki razgovor dovoljni su početak. Ako kasnije uđete u ozbiljniju obradu podataka, tada ima smisla pitati osobu koja se time bavi. Chat prozor nije zamjena za tu procjenu.</p>
+
+  <h2>deset brzih koraka</h2>
+  <ol>
+    <li>Zapišite koji se AI alat u poslu već koristi, i privatno na mobitelu.</li>
+    <li>Odredite jedan dopušteni alat. Privatne račune za poslovne podatke maknite.</li>
+    <li>Jedna stranica pravila: što se nikad ne unosi, tko provjerava, koga pitati.</li>
+    <li>Vježbajte samo na izmišljenim primjerima dok pravila ne sjednu.</li>
+    <li>Gdje je moguće, isključite korištenje unosa za treniranje.</li>
+    <li>Provjerite svaki tekst prije nego ode kupcu.</li>
+    <li>Ako kupci razgovaraju s chatbotom, napomena o AI-ju neka bude vidljiva.</li>
+    <li>Timu u kratkom razgovoru recite što je dopušteno. To je početak AI pismenosti, ne seminar.</li>
+    <li>Obrišite stare razgovore s podacima klijenata, ako račun to dopušta.</li>
+    <li>Nakon mjesec dana: je li alat uštedio vrijeme bez novih grešaka? Ako nije, ugasite ga.</li>
+  </ol>
+  <p>Uvod bez ovih pravila stoji u tekstu <a href="/hr/blog/umjetna-inteligencija-za-tvrtke/">umjetna inteligencija za tvrtke</a>. Plan mjeseca u <a href="/hr/blog/ai-u-poslovanju/">AI u poslovanju</a>. Primjer apartmana u <a href="/hr/blog/ai-za-iznajmljivace/">AI za iznajmljivače</a>. Ako zapamtite samo jedno: izmišljeni primjer za vježbu, stvarni podaci tek uz pravi paket i ugovor, i nijedan nacrt kupcu bez vašeg pogleda.</p>
+
+  <h2>česta pitanja</h2>
+  <div class="faq">
+    <details>
+      <summary>Smijem li ime klijenta zalijepiti u ChatGPT?</summary>
+      <p>Ne u privatni ili besplatni račun dok niste provjerili svrhu, ugovor i postavke. Za vježbu dovoljni su izmišljeni primjeri. Za stvarne podatke u pravilu treba poslovni paket s ugovorom o obradi.</p>
+    </details>
+    <details>
+      <summary>Vrijedi li GDPR i kad vrijedi Akt o umjetnoj inteligenciji?</summary>
+      <p>Da. GDPR ostaje na snazi kad se obrađuju osobni podaci. U Hrvatskoj je za zaštitu osobnih podataka nadležan AZOP.</p>
+    </details>
+    <details>
+      <summary>Moram li označiti svaki tekst koji je napisao AI?</summary>
+      <p>Ne svaki interni nacrt. Pravila transparentnosti tiču se, među ostalim, sustava koji izravno razgovaraju s ljudima. Nacrt koji sami provjerite i pošaljete nije isto što i chatbot za kupce.</p>
+    </details>
+    <details>
+      <summary>Je li ovaj tekst pravni savjet?</summary>
+      <p>Nije. Sažima javno dostupne izvore, stanje prosinac 2026. Za vaš posao vrijede aktualni propisi i, po potrebi, savjet stručnjaka.</p>
+    </details>
+  </div>
+
+  <h2>dalje</h2>
+  <div class="related">
+    <a href="/hr/blog/umjetna-inteligencija-za-tvrtke/"><span>osnova</span>Umjetna inteligencija za tvrtke: vodič</a>
+    <a href="/hr/blog/ai-u-poslovanju/"><span>plan</span>AI u poslovanju: plan za 30 dana</a>
+    <a href="/hr/blog/ai-za-iznajmljivace/"><span>primjer</span>AI za iznajmljivače apartmana</a>
+  </div>
+
+  <section class="cta" id="kontakt">
+    <h2>niste sigurni oko jednog postupka?</h2>
+    <a href="mailto:goran@dragovic.at">goran@dragovic.at</a>
+    <p>Napišite koji alat koristite i koji se podaci pri tome pojavljuju. Mogu s vama složiti postupak. Pravna ocjena po potrebi ostaje kod savjetnika.</p>
+  </section>
+</main>
+<footer>
+  <span><a href="/hr/blog/">← Blog</a> · g. · wien ↔ biograd · 2027.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</footer>
+</body>
+</html>
