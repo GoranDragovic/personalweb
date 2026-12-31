@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dragovic.at/og-image.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://dragovic.at/#goran","name":"Goran Dragović","url":"https://dragovic.at/","email":"mailto:goran@dragovic.at","homeLocation":{"@type":"Place","name":"Vienna, Austria"},"knowsAbout":["AI implementation","Web development","YouTube","Vacation rental hosting"],"sameAs":["https://www.youtube.com/@horizontkanal"],"owns":{"@id":"https://guestbuddy.co/#app"}},{"@type":"SoftwareApplication","@id":"https://guestbuddy.co/#app","name":"Guest Buddy","url":"https://guestbuddy.co/","applicationCategory":"BusinessApplication","operatingSystem":"Web","creator":{"@id":"https://dragovic.at/#goran"},"description":"Tools for holiday-rental hosts in Croatia and Austria: a guest chatbot, online check-in, direct booking with no commission, and free tools for deadlines, prices and guest messages.","offers":[{"@type":"Offer","name":"Free tools","price":"0","priceCurrency":"EUR","url":"https://guestbuddy.co/#cijene"},{"@type":"Offer","name":"Guest Buddy for an apartment, Croatia, season April–October 2027","price":"49","priceCurrency":"EUR","url":"https://guestbuddy.co/#cijene","description":"Or 89 EUR for the full year, or 7.90 EUR per month. Each additional apartment 29 EUR, 49 EUR or 3.90 EUR. Final price; small business, VAT is not charged."},{"@type":"Offer","name":"Guest Buddy for a holiday rental, Austria, full year","price":"89","priceCurrency":"EUR","url":"https://guestbuddy.co/at#preise","description":"Or 7.90 EUR per month. Each additional rental 49 EUR per year or 3.90 EUR per month. Final price; small business, no VAT."}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://dragovic.at/#goran","name":"Goran Dragović","url":"https://dragovic.at/","email":"mailto:goran@dragovic.at","homeLocation":{"@type":"Place","name":"Vienna, Austria"},"knowsAbout":["AI implementation","Web development","YouTube","Vacation rental hosting"],"sameAs":["https://www.youtube.com/@horizontkanal"],"owns":[{"@id":"https://guestbuddy.co/#app"},{"@id":"https://parcelascout.com/#app"}]},{"@type":"SoftwareApplication","@id":"https://guestbuddy.co/#app","name":"Guest Buddy","url":"https://guestbuddy.co/","applicationCategory":"BusinessApplication","operatingSystem":"Web","creator":{"@id":"https://dragovic.at/#goran"},"description":"Tools for holiday-rental hosts in Croatia and Austria: a guest chatbot, online check-in, direct booking with no commission, and free tools for deadlines, prices and guest messages.","offers":[{"@type":"Offer","name":"Free tools","price":"0","priceCurrency":"EUR","url":"https://guestbuddy.co/#cijene"},{"@type":"Offer","name":"Guest Buddy for an apartment, Croatia, season April–October 2027","price":"49","priceCurrency":"EUR","url":"https://guestbuddy.co/#cijene","description":"Or 89 EUR for the full year, or 7.90 EUR per month. Each additional apartment 29 EUR, 49 EUR or 3.90 EUR. Final price; small business, VAT is not charged."},{"@type":"Offer","name":"Guest Buddy for a holiday rental, Austria, full year","price":"89","priceCurrency":"EUR","url":"https://guestbuddy.co/at#preise","description":"Or 7.90 EUR per month. Each additional rental 49 EUR per year or 3.90 EUR per month. Final price; small business, no VAT."}]},{"@type":"SoftwareApplication","@id":"https://parcelascout.com/#app","name":"Parcela Scout","url":"https://parcelascout.com/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["hr","en","de"],"creator":{"@id":"https://dragovic.at/#goran"},"description":"A map of cadastral plots in Croatia. Click a plot and see the zone from the spatial plan, the cadastre, and, where those rules are entered, kig, kis, how many square metres you may build, and how many floors. Available in Croatian, English and German. Free on Pašman; the rest with a package.","offers":[{"@type":"Offer","name":"10 plots","price":"29","priceCurrency":"EUR","url":"https://parcelascout.com/en#cijene"},{"@type":"Offer","name":"Full list","price":"49","priceCurrency":"EUR","url":"https://parcelascout.com/en#cijene"},{"@type":"Offer","name":"Check of one plot before the deposit","price":"49","priceCurrency":"EUR","url":"https://parcelascout.com/en#cijene"},{"@type":"Offer","name":"Agent","price":"49","priceCurrency":"EUR","url":"https://parcelascout.com/en#cijene","description":"Monthly package for offices."},{"@type":"Offer","name":"Geodet","price":"69","priceCurrency":"EUR","url":"https://parcelascout.com/en#cijene","description":"Monthly package for offices."},{"@type":"Offer","name":"Ured","price":"99","priceCurrency":"EUR","url":"https://parcelascout.com/en#cijene","description":"Monthly package for offices."}]}]}</script>
 <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -133,7 +133,7 @@
 
   .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
   .js .reveal.on{opacity:1;transform:none}
-  @media (max-width:680px){ .help{grid-template-columns:1fr} .stats{grid-template-columns:1fr 1fr} .stat .n{font-size:36px} .bar{padding:10px 16px} .bar nav a{margin-left:12px} .bar nav a:not(.show){display:none} .gb h3{font-size:23px} body{font-size:17px} }
+  @media (max-width:680px){ .help{grid-template-columns:1fr} .stats{grid-template-columns:1fr 1fr} .stat .n{font-size:36px} .bar{padding:10px 10px;gap:6px} .bar>span{white-space:nowrap;flex-shrink:0} .bar nav{display:flex;flex-wrap:nowrap;justify-content:flex-end} .bar nav a{margin-left:7px;font-size:11px} .bar nav a:not(.show){display:none} .gb h3{font-size:23px} body{font-size:17px} }
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} .reveal{opacity:1;transform:none} }
 </style>
 </head>
@@ -141,7 +141,7 @@
 
 <div class="bar">
   <span><span class="dot"></span>dragovic.at</span>
-  <nav><a href="#what">what I do</a><a href="#help">AI help</a><a class="show" href="/guest-buddy/">guest buddy</a><a class="show" href="#contact">contact</a></nav>
+  <nav><a href="#what">what I do</a><a href="#help">AI help</a><a class="show" href="/guest-buddy/">guest buddy</a><a class="show" href="/parcela-scout/">parcela scout</a><a class="show" href="#contact">contact</a></nav>
 </div>
 
 <main>
@@ -353,6 +353,12 @@
     <h3>Guest Buddy</h3>
     <p>Tools for holiday-rental hosts in Croatia and Austria. A guest chatbot, online check-in, direct booking with no commission, and free tools for deadlines, prices and messages. I built it for the rentals I host in Dalmatia.</p>
     <p class="links"><a href="/guest-buddy/">the full page →</a><a href="https://guestbuddy.co/" target="_blank" rel="noopener">guestbuddy.co</a></p>
+  </aside>
+  <aside class="gb reveal">
+    <p class="kicker">a product · for plots in Croatia</p>
+    <h3>Parcela Scout</h3>
+    <p>A web tool for checking a cadastral plot in Croatia before you buy. Click a plot on the map and see the zone from the spatial plan, how many square metres you may build, and how many floors. Where those rules are entered, the card also shows kig and kis. The site is in Croatian, English and German. Free on Pašman; the rest with a package.</p>
+    <p class="links"><a href="/parcela-scout/">the full page →</a><a href="https://parcelascout.com/" target="_blank" rel="noopener">parcelascout.com</a></p>
   </aside>
   <div class="stack">
     <div class="item reveal"><span class="num">01</span><div>
