@@ -98,7 +98,10 @@
     main{padding-top:36px}
     .split,.prices{grid-template-columns:1fr}
     .big{font-size:42px}
-    .bar{padding:10px 16px}
+    .bar{padding:10px 10px}
+    .bar .brand{white-space:nowrap;flex-shrink:0}
+    .bar nav{flex-wrap:nowrap;gap:0 8px}
+    .bar nav a{font-size:11px}
     .bar nav a:not(.show){display:none}
     .cta{padding:26px 20px}
   }
@@ -112,6 +115,7 @@
   <nav>
     <a href="/#what">what I do</a>
     <a class="show" href="/guest-buddy/" aria-current="page">guest buddy</a>
+    <a class="show" href="/parcela-scout/">parcela scout</a>
     <a class="show" href="/#contact">contact</a>
   </nav>
 </div>

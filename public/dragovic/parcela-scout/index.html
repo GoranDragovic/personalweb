@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcela Scout: check a plot in Croatia before you buy | Goran Dragović</title>
+<meta name="description" content="Parcela Scout is Goran Dragović's web tool for checking a cadastral plot in Croatia before you buy: the spatial plan, the building zone, kig and kis, and what can be built. Available in Croatian, English and German.">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://dragovic.at/parcela-scout/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dragovic.at/parcela-scout/">
+<meta property="og:title" content="Parcela Scout: check a plot in Croatia before you buy">
+<meta property="og:description" content="Click a plot on the map and see the building zone, how many square metres you may build, and how many floors. Free on Pašman.">
+<meta property="og:image" content="https://dragovic.at/parcela-scout/og.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Parcela Scout: check a plot in Croatia before you buy">
+<meta name="twitter:description" content="A map of cadastral plots in Croatia: spatial plan, building zone, kig, kis and what can be built.">
+<meta name="twitter:image" content="https://dragovic.at/parcela-scout/og.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dragovic.at/parcela-scout/","url":"https://dragovic.at/parcela-scout/","name":"Parcela Scout","description":"A web tool for checking a cadastral plot in Croatia before you buy, built by Goran Dragović.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"dragovic.at","url":"https://dragovic.at/"},"about":{"@id":"https://parcelascout.com/#app"}},{"@type":"Person","@id":"https://dragovic.at/#goran","name":"Goran Dragović","url":"https://dragovic.at/","owns":{"@id":"https://parcelascout.com/#app"}},{"@type":"SoftwareApplication","@id":"https://parcelascout.com/#app","name":"Parcela Scout","url":"https://parcelascout.com/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["hr","en","de"],"creator":{"@id":"https://dragovic.at/#goran"},"description":"A map of cadastral plots in Croatia. Click a plot and see the zone from the spatial plan, the cadastre, and, where those rules are entered, kig, kis, how many square metres you may build, and how many floors. The site is in Croatian, English and German. Free on Pašman; the rest with a package.","offers":[{"@type":"Offer","name":"10 plots","price":"29","priceCurrency":"EUR","url":"https://parcelascout.com/en#cijene","description":"One-time list of ten plots."},{"@type":"Offer","name":"Full list","price":"49","priceCurrency":"EUR","url":"https://parcelascout.com/en#cijene","description":"One-time: the full list."},{"@type":"Offer","name":"Check of one plot before the deposit","price":"49","priceCurrency":"EUR","url":"https://parcelascout.com/en#cijene","description":"One-time, for one plot. Not the monthly Agent package."},{"@type":"Offer","name":"Agent","price":"49","priceCurrency":"EUR","url":"https://parcelascout.com/en#cijene","description":"Monthly package for offices."},{"@type":"Offer","name":"Geodet","price":"69","priceCurrency":"EUR","url":"https://parcelascout.com/en#cijene","description":"Monthly package for offices."},{"@type":"Offer","name":"Ured","price":"99","priceCurrency":"EUR","url":"https://parcelascout.com/en#cijene","description":"Monthly package for offices."}]}]}</script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root{
+    --paper:#f3efe6; --ink:#1c1b19; --muted:#6b665d; --line:#d9d2c3;
+    --sea:#1d5e86; --sun:#d9822b; --card:#fbf9f4;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --paper:#14161a; --ink:#ece7dc; --muted:#9a948a; --line:#2b2f36; --sea:#6fb3dc; --sun:#f0a35a; --card:#1a1d22; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 "Fraunces",Georgia,serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--sun)}
+  .bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:12px 22px;background:color-mix(in srgb,var(--paper) 85%,transparent);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);font:600 13px "JetBrains Mono",monospace}
+  .bar .brand{color:var(--ink);text-decoration:none}
+  .bar nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 16px}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover,.bar nav a[aria-current="page"]{color:var(--ink)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sun);margin-right:8px}
+  main{max-width:740px;margin:0 auto;padding:48px 24px 10px}
+  .file{font:600 13px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.04em}
+  h1{font-size:clamp(46px,10vw,76px);line-height:.98;margin:.2em 0 .25em;font-weight:800;letter-spacing:-.03em}
+  h2,.cta{scroll-margin-top:72px}
+  h2{font:600 15px "JetBrains Mono",monospace;margin:64px 0 16px;letter-spacing:.02em}
+  h2::before{content:"## ";color:var(--sun)}
+  h3{margin:0 0 8px;font-size:22px;font-weight:600}
+  .band{margin:28px 0 12px;font-size:20px;font-weight:600}
+  p{margin:0 0 1em}
+  .lead{font-size:21px}
+  .muted{color:var(--muted)}
+  ul,ol{margin:0 0 1em;padding-left:1.15em}
+  li{margin:.35em 0}
+  li strong{font-weight:600}
+  .card,.pcard,.group{background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{padding:20px 22px}
+  .card h3{font-size:20px}
+  .card p:last-child{margin-bottom:0}
+  .steps{list-style:none;padding:0;margin:0 0 1.2em}
+  .steps li{padding:12px 0;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:42px 1fr;gap:10px}
+  .steps b{font:600 13px "JetBrains Mono",monospace;color:var(--sea);padding-top:4px}
+  .groups{display:grid;gap:14px}
+  .group{padding:18px 20px}
+  .group h3{font-size:18px}
+  .group ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:16.5px}
+  .group li{margin:.4em 0}
+  .pill{display:inline-block;font:600 11px "JetBrains Mono",monospace;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin:0 0 8px}
+  .prices{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+  .pcard{padding:22px 20px 18px;display:flex;flex-direction:column}
+  .pcard h3{margin-bottom:2px}
+  .where{font:600 12px "JetBrains Mono",monospace;margin:0 0 12px}
+  .big{font:800 48px/1 "Fraunces",serif;letter-spacing:-.03em;color:var(--sea);margin:0}
+  .sub{color:var(--muted);font-size:15.5px;margin:.45em 0 .8em}
+  .pcard ul{color:var(--muted);font-size:15.5px;padding-left:1.1em}
+  .note{font-size:15.5px;color:var(--muted)}
+  figure.shot{margin:0 0 22px}
+  figure.shot img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#f6f3ee}
+  figcaption{font:400 12px/1.45 "JetBrains Mono",monospace;color:var(--muted);margin-top:8px}
+  .cta{margin-top:56px;padding:34px;border-radius:18px;background:var(--ink);color:var(--paper)}
+  .cta h2{margin:0 0 12px;color:var(--paper)}
+  .cta .go{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .cta a{color:var(--paper);font:600 clamp(22px,4.5vw,32px)/1.25 "Fraunces",serif;text-decoration-thickness:1px}
+  .cta a:hover{color:var(--sun)}
+  .cta p{opacity:.75;font-size:16px;margin:14px 0 0}
+  footer{flex-wrap:wrap;gap:8px 16px;max-width:740px;margin:0 auto;padding:28px 24px 60px;display:flex;justify-content:space-between;font:400 12px "JetBrains Mono",monospace;color:var(--muted)}
+  footer a{color:var(--muted)}
+  @media (max-width:680px){
+    body{font-size:17px}
+    main{padding-top:36px}
+    .split,.prices{grid-template-columns:1fr}
+    .big{font-size:42px}
+    .bar{padding:10px 10px}
+    .bar .brand{white-space:nowrap;flex-shrink:0}
+    .bar nav{flex-wrap:nowrap;gap:0 8px}
+    .bar nav a{font-size:11px}
+    .bar nav a:not(.show){display:none}
+    .cta{padding:26px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a class="brand" href="/"><span class="dot"></span>dragovic.at</a>
+  <nav>
+    <a href="/#what">what I do</a>
+    <a class="show" href="/guest-buddy/">guest buddy</a>
+    <a class="show" href="/parcela-scout/" aria-current="page">parcela scout</a>
+    <a class="show" href="/#contact">contact</a>
+  </nav>
+</div>
+
+<main>
+  <p class="file">~/parcela-scout.md &nbsp;·&nbsp; prices checked: december 2026</p>
+  <h1>Parcela Scout</h1>
+  <p class="lead">A web tool for checking a building plot in Croatia before you buy. Click a cadastral plot on the map and see the zone from the spatial plan, how many square metres you may build, and how many floors.</p>
+  <p>The live site is <a href="https://parcelascout.com/" target="_blank" rel="noopener">parcelascout.com</a>. It is available in Croatian, English and German. Everything below is taken from those pages as they stood in December 2026.</p>
+
+  <h2>what it is, and who it's for</h2>
+  <p>Parcela Scout is a map of cadastral plots in Croatia. The English homepage puts the job in one line: before you buy land, check whether you may build, and how much. Click a plot and in a few seconds you see whether it is in a building zone, how many square metres you may build, and how many floors.</p>
+  <p>The free demo is the island of Pašman, with no sign-in. The rest of Croatia is with a package. The German homepage adds that Parcela Scout is not an estate agent and not an official extract.</p>
+  <div class="split">
+    <article class="card">
+      <h3>Buyers</h3>
+      <p class="muted">People looking at land. One-time reports list plots, or check one plot before the deposit. The map itself is free on Pašman.</p>
+      <p><a href="https://parcelascout.com/en" target="_blank" rel="noopener">parcelascout.com/en</a></p>
+    </article>
+    <article class="card">
+      <h3>Agencies and surveyors</h3>
+      <p class="muted">Offices that need the map beyond Pašman. Monthly packages are Agent, Geodet and Ured. The first 10 offices get the first month at 50% off.</p>
+      <p><a href="https://parcelascout.com/en?za=agencije#cijene" target="_blank" rel="noopener">packages on parcelascout.com</a></p>
+    </article>
+  </div>
+
+  <h2>how it works</h2>
+  <p>The English homepage describes three steps.</p>
+  <ol class="steps">
+    <li><b>01</b><span>Find the plot. Type a place, municipality or k.o. (for example Zadar) or click the map. The free demo is Pašman.</span></li>
+    <li><b>02</b><span>See what you may build. Zone, how many m² and how many floors.</span></li>
+    <li><b>03</b><span>Download the report. A PDF for you, the bank or the architect.</span></li>
+  </ol>
+  <p>On the map, the zone comes from the spatial plan and the cadastre sits beside it. Where the plan rules are entered, the plot card also shows kig, kis and the floor count.</p>
+
+  <h2>kig, kis and the building zone</h2>
+  <p>The site explains the plan terms in plain language. The 500 m² examples illustrate the formula. They are not data for any particular plot.</p>
+  <div class="groups">
+    <article class="group">
+      <h3>kig</h3>
+      <ul>
+        <li>How much of the plot the house may cover. For example, 0.3 on 500 m² means a footprint of up to 150 m².</li>
+      </ul>
+    </article>
+    <article class="group">
+      <h3>kis</h3>
+      <ul>
+        <li>Total floor area of all storeys. For example, 0.8 on 500 m² means up to 400 m² in total.</li>
+      </ul>
+    </article>
+    <article class="group">
+      <h3>Building zone, floors, and the official plan</h3>
+      <ul>
+        <li>A building zone is the part of a municipality where the plan allows building. Outside it, a house is usually not allowed.</li>
+        <li>Floors such as P+1+Pk mean ground floor, one storey and an attic.</li>
+        <li>UPU, GUP or DPU is a more detailed plan for part of a town or settlement. If one exists, it takes priority.</li>
+        <li>ISPU is the official state viewer of spatial plans, for the final check.</li>
+        <li>k.č. is the plot number. k.o. is the cadastral municipality.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h2>what is covered</h2>
+  <p>Full building rules (how many m², how many floors) are entered for 53 coastal plans. For the rest of Croatia you see the zone from the plan and the cadastre, and for details the site sends you to the official plan in ISPU.</p>
+  <p class="note">The 53 plans named on the site are Sveti Filip i Jakov, Biograd na Moru, Pakoštane, Sukošan, Bibinje, Zadar, Nin, Vir, Privlaka, Novigrad, Posedarje, Poličnik, Zemunik Donji, Galovac, Stankovci, Polača, Jasenice, Pag, Preko, Kali, Kukljica, Pašman, Tkon, Tisno and Skradin, plus the Split coast: Baška Voda, Bol, Brela, Dugi Rat, Gradac, Hvar, Jelsa, Kaštela, Komiža, Makarska, Marina, Nerežišća, Okrug, Omiš, Podgora, Podstrana, Pučišća, Seget, Selca, Solin, Split, Stari Grad, Supetar, Sutivan, Sućuraj, Trogir, Tučepi and Vis.</p>
+  <p>The Croatian homepage also describes a plot search by size and zone, cadastre details with a link to the official OSS, UPU/GUP/DPU, an approximate land price from 2025 sales, cadastral survey status, a 2011 and today imagery slider, distance to the sea, neighbouring plots, a PDF report, and agency branding on the map, lists and PDF. Those extras sit with the packages. The Croatian site says the search covers 556 towns and municipalities.</p>
+
+  <h2>languages</h2>
+  <p>The public pages are in Croatian at <a href="https://parcelascout.com/" target="_blank" rel="noopener">parcelascout.com</a>, English at <a href="https://parcelascout.com/en" target="_blank" rel="noopener">parcelascout.com/en</a>, and German at <a href="https://parcelascout.com/de" target="_blank" rel="noopener">parcelascout.com/de</a>. The English and German pages say the demo video shows the Croatian interface, and that the map itself can be opened in that language.</p>
+
+  <h2 id="pricing">pricing, as on the live site</h2>
+  <p>The English prices page has two tabs: one for people buying land, and one for agencies and surveyors. Pašman is free. The rest of Croatia is with a package.</p>
+
+  <div class="prices">
+    <article class="pcard">
+      <h3>Buying land</h3>
+      <p class="where"><a href="https://parcelascout.com/en#cijene" target="_blank" rel="noopener">parcelascout.com/en#cijene</a></p>
+      <p class="big">29 €</p>
+      <p class="sub">one-time list of ten plots. Free on Pašman, the rest with a package.</p>
+      <ul>
+        <li>10 plots: 29 €, a one-time list of ten plots.</li>
+        <li>Full list: 49 €, one-time.</li>
+        <li>Check of one plot before the deposit: 49 €, one-time, for one plot. Not the monthly Agent package.</li>
+      </ul>
+    </article>
+    <article class="pcard">
+      <h3>Agencies and surveyors</h3>
+      <p class="where"><a href="https://parcelascout.com/en?za=agencije#cijene" target="_blank" rel="noopener">monthly packages</a></p>
+      <p class="big">49 €</p>
+      <p class="sub">Agent, monthly. Geodet is 69 € a month. Ured is 99 € a month.</p>
+      <ul>
+        <li>Agent: 49 € monthly.</li>
+        <li>Geodet: 69 € monthly.</li>
+        <li>Ured: 99 € monthly.</li>
+        <li>First 10 offices: first month 50% off.</li>
+      </ul>
+    </article>
+  </div>
+  <p class="note">On the Croatian homepage the Agent package is described for real estate agencies, Geodet for surveying and design offices, and Ured for offices with more staff. Access is by choosing a package, entering an email, and paying by card. Clients who receive a list or a branded map open them without paying.</p>
+
+  <h2>the live site</h2>
+  <p class="note">These are the pages themselves, captured in December 2026.</p>
+
+  <figure class="shot">
+    <img src="/parcela-scout/en-home.webp" width="1200" height="900" alt="English Parcela Scout homepage. Headline: before you buy land, check whether you may build, and how much. A button to try the map for free on Pašman, and a video still of a plot card on the map." loading="lazy" decoding="async">
+    <figcaption>parcelascout.com/en: the English homepage.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="/parcela-scout/map.webp" width="1200" height="900" alt="Parcela Scout map of Pašman island, with cadastral plots, roads and the coast. A panel says the free demo is Pašman: tap a plot and see the zone, how many square metres you may build, and how many floors." loading="lazy" decoding="async">
+    <figcaption>parcelascout.com/en/karta: the free demo map on Pašman.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="/parcela-scout/en-prices.webp" width="1200" height="700" alt="English buyer prices: 10 plots for 29 euros, full list for 49 euros, and a check of one plot before the deposit for 49 euros." loading="lazy" decoding="async">
+    <figcaption>parcelascout.com/en: one-time reports for buyers.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="/parcela-scout/en-packages.webp" width="1200" height="700" alt="English monthly packages for agencies and surveyors: Agent at 49 euros, Geodet at 69 euros, and Ured at 99 euros." loading="lazy" decoding="async">
+    <figcaption>parcelascout.com/en: monthly packages for offices.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="/parcela-scout/de-home.webp" width="1200" height="900" alt="German Parcela Scout homepage. Headline: before buying land, check whether and how much you may build. A button to try the map for free on Pašman." loading="lazy" decoding="async">
+    <figcaption>parcelascout.com/de: the German homepage.</figcaption>
+  </figure>
+
+  <h2>a check, not a permit</h2>
+  <p>The Croatian homepage says the result is a quick check, not an official document. Before you buy or build, ask for location information and a land-registry extract. The German homepage says the same in shorter form: Parcela Scout is not an estate agent and not an official extract.</p>
+
+  <section class="cta" id="try">
+    <h2>try it</h2>
+    <div class="go">
+      <a href="https://parcelascout.com/" target="_blank" rel="noopener">parcelascout.com</a>
+      <a href="https://parcelascout.com/en" target="_blank" rel="noopener">parcelascout.com/en</a>
+      <a href="https://parcelascout.com/de" target="_blank" rel="noopener">parcelascout.com/de</a>
+    </div>
+    <p>Free on Pašman. Click a plot on the map and see the zone, how many square metres you may build, and how many floors.</p>
+  </section>
+</main>
+
+<footer>
+  <span><a href="/">← dragovic.at</a> · g. · wien ↔ biograd · 2026</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</footer>
+</body>
+</html>
