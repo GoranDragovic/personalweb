@@ -83,6 +83,22 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/ki-datenschutz-dsgvo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/ki-datenschutz-dsgvo/"/>
   </url>
+  <url>
+    <loc>https://dragovic.at/blog/grundstueck-kroatien-kaufen/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/grundstueck-kroatien-kaufen/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/je-li-parcela-gradjevinska/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/grundstueck-kroatien-kaufen/"/>
+  </url>
+  <url>
+    <loc>https://dragovic.at/hr/blog/je-li-parcela-gradjevinska/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/je-li-parcela-gradjevinska/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/grundstueck-kroatien-kaufen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/grundstueck-kroatien-kaufen/"/>
+  </url>
   <url><loc>https://dragovic.at/impressum/</loc><lastmod>2026-11-20</lastmod><priority>0.2</priority></url>
   <url><loc>https://dragovic.at/datenschutz/</loc><lastmod>2026-11-20</lastmod><priority>0.2</priority></url>
 </urlset>
