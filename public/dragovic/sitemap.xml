@@ -1,8 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dragovic.at/</loc><lastmod>2026-12-31</lastmod><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://dragovic.at/</loc><lastmod>2027-01-15</lastmod><priority>1.0</priority></url>
   <url><loc>https://dragovic.at/guest-buddy/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://dragovic.at/parcela-scout/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
+  <url>
+    <loc>https://dragovic.at/blog/</loc>
+    <lastmod>2027-01-15</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/"/>
+  </url>
+  <url>
+    <loc>https://dragovic.at/hr/blog/</loc>
+    <lastmod>2027-01-15</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/"/>
+  </url>
+  <url>
+    <loc>https://dragovic.at/blog/ki-fuer-kleine-unternehmen/</loc>
+    <lastmod>2027-01-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/ki-fuer-kleine-unternehmen/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/umjetna-inteligencija-za-tvrtke/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/ki-fuer-kleine-unternehmen/"/>
+  </url>
+  <url>
+    <loc>https://dragovic.at/hr/blog/umjetna-inteligencija-za-tvrtke/</loc>
+    <lastmod>2027-01-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/umjetna-inteligencija-za-tvrtke/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/ki-fuer-kleine-unternehmen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/ki-fuer-kleine-unternehmen/"/>
+  </url>
+  <url>
+    <loc>https://dragovic.at/blog/ki-im-unternehmen-einfuehren/</loc>
+    <lastmod>2027-01-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/ki-im-unternehmen-einfuehren/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/ai-u-poslovanju/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/ki-im-unternehmen-einfuehren/"/>
+  </url>
+  <url>
+    <loc>https://dragovic.at/hr/blog/ai-u-poslovanju/</loc>
+    <lastmod>2027-01-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/ai-u-poslovanju/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/ki-im-unternehmen-einfuehren/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/ki-im-unternehmen-einfuehren/"/>
+  </url>
+  <url>
+    <loc>https://dragovic.at/blog/ki-fuer-vermieter/</loc>
+    <lastmod>2027-01-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/ki-fuer-vermieter/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/ai-za-iznajmljivace/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/ki-fuer-vermieter/"/>
+  </url>
+  <url>
+    <loc>https://dragovic.at/hr/blog/ai-za-iznajmljivace/</loc>
+    <lastmod>2027-01-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/ai-za-iznajmljivace/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/ki-fuer-vermieter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/ki-fuer-vermieter/"/>
+  </url>
+  <url>
+    <loc>https://dragovic.at/blog/ki-datenschutz-dsgvo/</loc>
+    <lastmod>2027-01-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/ki-datenschutz-dsgvo/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/ai-zastita-podataka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/ki-datenschutz-dsgvo/"/>
+  </url>
+  <url>
+    <loc>https://dragovic.at/hr/blog/ai-zastita-podataka/</loc>
+    <lastmod>2027-01-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/ai-zastita-podataka/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dragovic.at/blog/ki-datenschutz-dsgvo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/ki-datenschutz-dsgvo/"/>
+  </url>
   <url><loc>https://dragovic.at/impressum/</loc><lastmod>2026-11-20</lastmod><priority>0.2</priority></url>
   <url><loc>https://dragovic.at/datenschutz/</loc><lastmod>2026-11-20</lastmod><priority>0.2</priority></url>
 </urlset>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI für Vermieter: Gäste, Check-in, Bewertungen</title>
+<meta name="description" content="KI für Vermieter in Österreich: Gästefragen, Check-in fürs Gästeblatt und Antworten auf Bewertungen. Ein konkretes Vorher-nachher-Beispiel mit Prompts.">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://dragovic.at/blog/ki-fuer-vermieter/">
+<link rel="alternate" hreflang="de" href="https://dragovic.at/blog/ki-fuer-vermieter/">
+<link rel="alternate" hreflang="hr" href="https://dragovic.at/hr/blog/ai-za-iznajmljivace/">
+<link rel="alternate" hreflang="x-default" href="https://dragovic.at/blog/ki-fuer-vermieter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dragovic.at/blog/ki-fuer-vermieter/">
+<meta property="og:title" content="KI für Vermieter: Gäste, Check-in, Bewertungen">
+<meta property="og:description" content="Ein durchgerechnetes Beispiel für Ferienwohnungen in Österreich, ohne erfundene Ergebnisse.">
+<meta property="og:image" content="https://dragovic.at/og-image.jpg">
+<meta property="og:locale" content="de_AT">
+<meta property="article:published_time" content="2027-01-15">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KI für Vermieter: Gäste, Check-in, Bewertungen">
+<meta name="twitter:description" content="Vorher und nachher: Gästekommunikation, Check-in und Bewertungen.">
+<meta name="twitter:image" content="https://dragovic.at/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://dragovic.at/blog/ki-fuer-vermieter/#article","headline":"KI für Vermieter: Gäste, Check-in, Bewertungen","description":"Ein konkretes Beispiel für Vermieter in Österreich: Gästekommunikation, Check-in und Bewertungen.","inLanguage":"de-AT","datePublished":"2027-01-15","dateModified":"2027-01-15","author":{"@id":"https://dragovic.at/#goran"},"publisher":{"@id":"https://dragovic.at/#goran"},"mainEntityOfPage":"https://dragovic.at/blog/ki-fuer-vermieter/","image":"https://dragovic.at/og-image.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dragovic.at","item":"https://dragovic.at/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dragovic.at/blog/"},{"@type":"ListItem","position":3,"name":"KI für Vermieter","item":"https://dragovic.at/blog/ki-fuer-vermieter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Muss ich als Vermieter programmieren können?","acceptedAnswer":{"@type":"Answer","text":"Nein. Für Nachrichten und Bewertungen reicht ein Textwerkzeug. Für wiederkehrende Gästefragen kann ein Assistent helfen, der nur aus Ihren eigenen Angaben antwortet."}},{"@type":"Question","name":"Darf der Chatbot Gästen alles beantworten?","acceptedAnswer":{"@type":"Answer","text":"Nein. Guest Buddy antwortet nur aus dem, was Sie eingetragen haben. Wenn die Antwort fehlt, verweist der Assistent auf Ihre Telefonnummer und erfindet nichts."}},{"@type":"Question","name":"Meldet Guest Buddy den Gast in Österreich selbst an?","acceptedAnswer":{"@type":"Answer","text":"Nein. Der Gast trägt die Angaben fürs Gästeblatt am Handy ein. Sie sehen die Daten an einem Ort und übertragen die Meldung selbst."}},{"@type":"Question","name":"Was kostet Guest Buddy in Österreich?","acceptedAnswer":{"@type":"Answer","text":"Laut guestbuddy.co/at, Stand Dezember 2026: 89 Euro im Jahr oder 7,90 Euro im Monat für eine Unterkunft. 14 Tage Probe ohne Karte. Mehrere Werkzeuge für Nachrichten, Gästemappe und Bewertungen sind ohne Abo nutzbar."}}]},{"@type":"Person","@id":"https://dragovic.at/#goran","name":"Goran Dragović","url":"https://dragovic.at/"}]}</script>
+<link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<div class="bar">
+  <a class="brand" href="/"><span class="dot"></span>dragovic.at</a>
+  <nav>
+    <a class="show" href="/blog/" aria-current="page">blog</a>
+    <a class="show" href="/#contact">contact</a>
+    <a class="lang show" href="/hr/blog/ai-za-iznajmljivace/" hreflang="hr" lang="hr">HR</a>
+  </nav>
+</div>
+<main>
+  <p class="crumb"><a href="/">dragovic.at</a> / <a href="/blog/">Blog</a> / KI für Vermieter</p>
+  <p class="file">~/blog/ki-fuer-vermieter.md</p>
+  <h1>KI für Vermieter: Gäste, Check-in, Bewertungen</h1>
+  <p class="meta">Goran Dragović · 15. Jänner 2027 · ein konkretes Beispiel</p>
+  <p class="lead">KI für Vermieter ist kein Versprechen auf volle Auslastung. Es ist die Frage, wer um 23 Uhr die WLAN-Frage beantwortet, wer die Daten fürs Gästeblatt einsammelt und wer eine Bewertung ruhig beantwortet. Dieser Text zeigt einen Ablauf vorher und nachher.</p>
+  <p>Ich vermiete selbst in Dalmatien und habe <a href="/guest-buddy/">Guest Buddy</a> für diese Arbeit gebaut. Die Funktionen unten stammen von <a href="https://guestbuddy.co/at/" rel="noopener">guestbuddy.co/at</a>, Stand Dezember 2026. Es gibt hier keine Kundennamen, keine erfundenen Prozentzahlen und keine Testimonials.</p>
+
+  <h2>die Lage vorher</h2>
+  <p>Stellen Sie sich eine Ferienwohnung in Österreich vor. Kein Hotel, eine Wohnung. Die Gäste kommen aus dem Inland, aus Deutschland, den Niederlanden oder Italien. Drei Arbeiten wiederholen sich bei fast jedem Aufenthalt.</p>
+  <p><strong>Gästefragen.</strong> Vor der Anreise: Wie komme ich hin, wo parke ich, ab wann ist der Schlüssel da. Am Abend: Wie lautet das WLAN. Später: Wo ist der nächste Laden. Dieselben Fragen, oft in einer anderen Sprache, oft dann, wenn Sie gerade etwas anderes tun.</p>
+  <p><strong>Check-in.</strong> Für das Gästeblatt brauchen Sie die Angaben der Gäste. Viele Vermieter schreiben sie an der Tür ab oder bitten um ein Foto vom Ausweis per Nachricht. Das ist langsam, und die Daten liegen danach im Chatverlauf.</p>
+  <p><strong>Bewertungen.</strong> Nach der Abreise kommt eine Bewertung. Eine gute verdient einen kurzen Dank. Eine kritische verdient eine ruhige Antwort, keine Rechtfertigung um Mitternacht.</p>
+  <div class="note">Illustration, keine Messung: Wenn Sie für diese drei Arbeiten zusammen an einem Wechseltag eine Stunde brauchen, und die Hälfte davon dieselben Sätze sind, dann ist genau diese Hälfte der Teil, den ein Werkzeug vorbereiten kann. Die andere Hälfte bleibt bei Ihnen: Schlüssel, Reinigung, echte Probleme.</div>
+
+  <h2>was sich nachher ändern kann</h2>
+  <p>Nachher heißt nicht, dass niemand mehr arbeitet. Nachher heißt, dass die wiederkehrenden Sätze vorbereitet sind und die Gäste einen Teil selbst erledigen.</p>
+  <div class="split">
+    <article class="card">
+      <h3>vorher</h3>
+      <ul>
+        <li>Jede WLAN-Frage einzeln beantworten</li>
+        <li>Ausweisdaten an der Tür oder im Chat</li>
+        <li>Bewertung spät am Abend selbst formulieren</li>
+        <li>Infos liegen in alten Nachrichten</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>nachher</h3>
+      <ul>
+        <li>Gast fragt per Code, Antwort aus Ihren Angaben</li>
+        <li>Gast füllt das Gästeblatt vor der Anreise aus</li>
+        <li>Entwurf für die Antwort, Sie prüfen und senden</li>
+        <li>WLAN, Anreise und Tipps auf einer Seite</li>
+      </ul>
+    </article>
+  </div>
+
+  <h2>Gästefragen: der Assistent antwortet nur aus Ihren Angaben</h2>
+  <p>Auf guestbuddy.co/at ist der Ablauf kurz. Sie tragen ein, was Sie Gästen sonst sagen: WLAN, Anreise, Parkplatz, Tipps. Der Gast bekommt einen Link oder scannt einen Code. Er fragt in seiner Sprache. Die Seite nennt als Beispiele Deutsch, Englisch, Niederländisch, Polnisch und Italienisch. Die Regel ist dieselbe: die Sprache, in der der Gast fragt.</p>
+  <p>Wenn die Antwort nicht hinterlegt ist, wird nichts erfunden. Der Gast sieht Ihre Telefonnummer. Alle Gespräche sehen Sie in Ihrem Konto. Für eine Wohnung dauert die Einrichtung laut FAQ etwa zehn Minuten.</p>
+  <p>Seit 2. August 2026 gelten die Transparenzregeln der KI-Verordnung. Wer ein System betreibt, das direkt mit Menschen spricht, muss so gebaut sein, dass die Person erkennen kann, dass sie mit einem KI-System spricht, außer das ist aus den Umständen ohnehin klar. Quelle: <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50" rel="noopener">Artikel 50</a> und die <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" rel="noopener">Übersicht der EU-Kommission</a>. Wenn Sie einen Gästechat einsetzen, prüfen Sie, ob dieser Hinweis beim ersten Kontakt sichtbar ist.</p>
+  <p>Ein allgemeines Chat-Werkzeug ist für diese Nachtfragen der falsche Ort, wenn dort echte Buchungsdaten landen. Nutzen Sie es höchstens, um Ihre eigenen Infotexte einmal klar zu schreiben. Danach gehören die fertigen Sätze in die Gästemappe oder in den Assistenten.</p>
+  <div class="prompt">Schreib eine kurze Gästeinformation auf Deutsch. Nur diese Fakten verwenden: Check-in ab 15 Uhr, Schlüsselbox links neben der Tür, WLAN-Name Ferienwohnung-Gast, Parkplatz Nummer 2 im Hof, Nachtruhe ab 22 Uhr. Keine Preise, keine Tipps, die hier nicht stehen. Kurze Sätze.</div>
+  <p>Diesen Text prüfen Sie einmal. Danach muss ihn niemand jede Woche neu erfinden.</p>
+
+  <h2>Check-in: der Gast trägt die Daten selbst ein</h2>
+  <p>In Österreich füllt der Gast vor der Anreise das Gästeblatt am Handy aus. Er kann den Ausweis fotografieren, die Felder füllen sich. Sie sehen die Angaben an einem Ort und übertragen die Meldung selbst. Guest Buddy meldet in Österreich den Gast also nicht automatisch bei der Behörde. Die Meldung bleibt bei Ihnen. So steht es auf der österreichischen Seite.</p>
+  <p>Im bezahlten Plan sind der Ausweisscan und die Tabelle fürs Gästeblatt enthalten. Die Daten aus dem Online-Check-in werden laut FAQ 30 Tage nach der Abreise gelöscht. Die Seite sagt außerdem: die Daten liegen auf einem geschützten Server, nur Sie sehen sie.</p>
+  <p>Daneben gibt es kostenlose Werkzeuge ohne Abo, etwa die Tabelle mit den Pflichtangaben fürs Meldeblatt und den Ortstaxe-Rechner. Die Meldung selbst bleibt Ihre Aufgabe.</p>
+  <p>Was Sie nicht tun sollten: Ausweisfotos in ein allgemeines Chat-Werkzeug laden, damit „die KI das abtippt“. Das sind Ausweisdaten. Die gehören in den Check-in, nicht in einen privaten Chat.</p>
+
+  <h2>Nachrichten und Bewertungen</h2>
+  <p>Guest Buddy hat kostenlose Werkzeuge für Gästenachrichten: Willkommen, Anreise und Dank, in der Sprache des Gastes. Dazu eine digitale Gästemappe mit kurzem Link. Für Bewertungen fügen Sie den Text ein und bekommen eine höfliche Antwort in der Sprache des Gastes. Ohne Registrierung geht das laut Seite zweimal. Die Standardsprache auf der österreichischen Seite ist Deutsch.</p>
+  <p>Auch hier gilt: Der Entwurf ist nicht die Antwort. Lesen Sie ihn. Wenn die Bewertung einen Schaden oder eine Beschwerde nennt, antworten Sie selbst und sachlich. Kein Werkzeug kennt den Aufenthalt so wie Sie.</p>
+  <div class="prompt">Schreib eine kurze, ruhige Antwort auf diese Bewertung. Sprache: Deutsch. Ton: freundlich, ohne Ausreden. Bedanke dich für den Hinweis zur Heizung. Sag, dass wir den Thermostat prüfen. Erfinde keine Entschädigung und keinen Rabatt. Maximal 80 Wörter. Bewertung: „Die Wohnung war sauber, aber im Schlafzimmer wurde es nachts nicht warm.“</div>
+  <p>Wenn Sie denselben Dank nach jeder guten Bewertung brauchen, speichern Sie eine Vorlage. Ändern Sie nur den einen Satz, der zu diesem Aufenthalt gehört.</p>
+
+  <h2>was das kostet, und was kostenlos bleibt</h2>
+  <p>Laut guestbuddy.co/at, Stand Dezember 2026: ein Paket für 89 Euro im Jahr oder 7,90 Euro im Monat. Jede weitere Wohnung 49 Euro im Jahr oder 3,90 Euro im Monat. Enthalten sind Antworten an Gäste, die Angaben fürs Gästeblatt und eine Buchungsseite mit 0 Prozent Provision. Die Probe dauert 14 Tage, ohne Karte, und beginnt erst, wenn Sie die erste Wohnung anlegen. Kleinunternehmer, keine Umsatzsteuer ausgewiesen.</p>
+  <p>Ohne Abo nutzbar sind unter anderem Gästenachrichten, die digitale Gästemappe, der Ortstaxe-Rechner und die Tabelle fürs Gästeblatt. Die Antwort auf eine Bewertung und der Inseratstext sind ohne Registrierung zweimal frei. Aktuelle Zahlen stehen auf der <a href="https://guestbuddy.co/at#preise" rel="noopener">Preisseite</a> und auf meiner <a href="/guest-buddy/">Guest-Buddy-Seite</a>.</p>
+  <p>Ein allgemeines Textwerkzeug kann daneben weiterlaufen, für Inseratstexte oder eine Hausordnung. ChatGPT Plus kostet in Österreich laut Checkout von OpenAI 23 Euro im Monat inklusive Umsatzsteuer, Stand Dezember 2026. Für Gästedaten ist das der falsche Tarif. Mehr dazu unter <a href="/blog/ki-datenschutz-dsgvo/">KI und DSGVO</a>.</p>
+
+  <h2>was in diesem Beispiel bei Ihnen bleibt</h2>
+  <ul>
+    <li>Die Meldung der Gästedaten in Österreich.</li>
+    <li>Preise, Stornos, Rabatte und Ausnahmen von der Hausordnung.</li>
+    <li>Alles, was der Assistent nicht in Ihren Angaben findet.</li>
+    <li>Die Prüfung jeder Antwort auf eine kritische Bewertung.</li>
+    <li>Die Entscheidung, ob ein Werkzeug die 14 Tage Probe wert war.</li>
+  </ul>
+  <p>Wenn Sie denselben Monat planvoll angehen wollen, hilft der Text <a href="/blog/ki-im-unternehmen-einfuehren/">KI im Unternehmen einführen in 30 Tagen</a>. Der Einstieg ohne Vermietung steht unter <a href="/blog/ki-fuer-kleine-unternehmen/">KI für kleine Unternehmen</a>.</p>
+
+  <h2>häufige Fragen</h2>
+  <div class="faq">
+    <details>
+      <summary>Muss ich als Vermieter programmieren können?</summary>
+      <p>Nein. Für Nachrichten und Bewertungen reicht ein Textwerkzeug. Für wiederkehrende Gästefragen kann ein Assistent helfen, der nur aus Ihren eigenen Angaben antwortet.</p>
+    </details>
+    <details>
+      <summary>Darf der Chatbot Gästen alles beantworten?</summary>
+      <p>Nein. Guest Buddy antwortet nur aus dem, was Sie eingetragen haben. Wenn die Antwort fehlt, verweist der Assistent auf Ihre Telefonnummer und erfindet nichts.</p>
+    </details>
+    <details>
+      <summary>Meldet Guest Buddy den Gast in Österreich selbst an?</summary>
+      <p>Nein. Der Gast trägt die Angaben fürs Gästeblatt am Handy ein. Sie sehen die Daten an einem Ort und übertragen die Meldung selbst.</p>
+    </details>
+    <details>
+      <summary>Was kostet Guest Buddy in Österreich?</summary>
+      <p>Laut guestbuddy.co/at, Stand Dezember 2026: 89 Euro im Jahr oder 7,90 Euro im Monat für eine Unterkunft. 14 Tage Probe ohne Karte. Mehrere Werkzeuge für Nachrichten, Gästemappe und Bewertungen sind ohne Abo nutzbar.</p>
+    </details>
+  </div>
+
+  <h2>weiterlesen</h2>
+  <div class="related">
+    <a href="/blog/ki-fuer-kleine-unternehmen/"><span>Grundlage</span>KI für kleine Unternehmen: ein Einstieg</a>
+    <a href="/blog/ki-im-unternehmen-einfuehren/"><span>Plan</span>KI im Unternehmen einführen in 30 Tagen</a>
+    <a href="/guest-buddy/"><span>Werkzeug</span>Guest Buddy auf dragovic.at</a>
+  </div>
+
+  <section class="cta" id="kontakt">
+    <h2>Fragen zur Vermietung?</h2>
+    <a href="mailto:goran@dragovic.at">goran@dragovic.at</a>
+    <p>Wenn Sie eine Ferienwohnung in Österreich vermieten und unsicher sind, welcher Schritt zuerst kommt, schreiben Sie mir. Die Probe von Guest Buddy finden Sie auf <a href="https://guestbuddy.co/at/" rel="noopener">guestbuddy.co/at</a>.</p>
+  </section>
+</main>
+<footer>
+  <span><a href="/blog/">← Blog</a> · g. · wien · 2027</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</footer>
+</body>
+</html>
